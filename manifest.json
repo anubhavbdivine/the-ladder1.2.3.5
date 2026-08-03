@@ -1,0 +1,16 @@
+{
+  "short_name": "The Ladder",
+  "name": "The Ladder — 24-Week Training & Placement Log",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#FFF7E9",
+  "theme-color": "#14181F",
+  "display": "standalone",
+  "orientation": "portrait"
+}

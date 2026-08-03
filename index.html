@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ladder — 24-Week Training &amp; Placement Log</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14181F">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF7E9;
+    --card:#FFFFFF;
+    --ink:#3C3C3C;
+    --muted:#8A8A8A;
+    --line:#EFE6D3;
+
+    --green:#58CC02;   --green-dark:#46A302;
+    --blue:#1CB0F6;    --blue-dark:#1899D6;
+    --gold:#FFC800;    --gold-dark:#E5B400;
+    --orange:#FF9600;  --orange-dark:#E08600;
+    --red:#FF4B4B;     --red-dark:#E63E3E;
+    --purple:#CE82FF;  --purple-dark:#A568CC;
+
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 60px;}
+  header{margin-bottom:28px;position:relative;}
+  .header-actions{position:absolute;top:0;right:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+  .theme-toggle{
+    background:var(--card);border:2px solid var(--line);border-radius:20px;
+    padding:7px 14px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;
+    color:var(--muted);cursor:pointer;transition:color .15s ease, border-color .15s ease;
+  }
+  .theme-toggle:hover{color:var(--ink);border-color:var(--gold-dark);}
+  .theme-toggle.on{color:#fff;background:var(--blue);border-color:var(--blue-dark);}
+  .header-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .mascot{width:64px;height:64px;flex:none;animation:bob 2.6s ease-in-out infinite;cursor:pointer;}
+  .mascot.jump{animation:jump .6s ease;}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-6px) rotate(2deg);}
+  }
+  @keyframes jump{
+    0%{transform:translateY(0) scale(1);}
+    30%{transform:translateY(-22px) scale(1.08);}
+    55%{transform:translateY(0) scale(0.95);}
+    75%{transform:translateY(-8px) scale(1.03);}
+    100%{transform:translateY(0) scale(1);}
+  }
+  .eyebrow{
+    font-family:'Fredoka',sans-serif;
+    font-size:13px;font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--blue-dark);
+    margin:0 0 2px;
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,4.5vw,42px);
+    margin:0;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .sub{color:var(--muted);font-size:15px;line-height:1.6;max-width:60ch;margin:12px 0 0;font-weight:600;}
+
+  /* ---- Comic speech bubble ---- */
+  .comic-bubble{
+    position:relative;background:#fff;border:3px solid #111;border-radius:18px;
+    padding:9px 16px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;
+    color:#111;max-width:230px;transform:rotate(-1.5deg);
+    box-shadow:3px 3px 0 #111;cursor:pointer;user-select:none;
+    transition:transform .12s ease;
+  }
+  .comic-bubble:hover{transform:rotate(-1.5deg) scale(1.03);}
+  .comic-bubble:active{transform:rotate(-1.5deg) scale(0.97);}
+  .comic-bubble::after{
+    content:'';position:absolute;left:22px;bottom:-13px;
+    width:0;height:0;border:9px solid transparent;
+    border-top-color:#111;border-bottom:0;
+  }
+  .comic-bubble::before{
+    content:'';position:absolute;left:24px;bottom:-9px;
+    width:0;height:0;border:7px solid transparent;
+    border-top-color:#fff;border-bottom:0;z-index:1;
+  }
+  .comic-bubble.pop{animation:bubble-pop .25s ease;}
+  @keyframes bubble-pop{
+    0%{transform:rotate(-1.5deg) scale(0.85);opacity:0.4;}
+    60%{transform:rotate(-1.5deg) scale(1.06);}
+    100%{transform:rotate(-1.5deg) scale(1);opacity:1;}
+  }
+
+  /* ---- Stats bar (XP / level / streak) ---- */
+  .stats-bar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:14px 18px;margin-top:20px;
+    box-shadow:0 3px 0 var(--line);
+  }
+  .stat-level{display:flex;align-items:center;gap:10px;flex:none;}
+  .level-badge{
+    width:44px;height:44px;border-radius:50%;background:var(--gold);color:#5A4400;
+    border:3px solid var(--gold-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;flex:none;
+  }
+  .level-badge .lv-num{display:block;}
+  .level-txt{font-size:13px;color:var(--muted);font-weight:700;}
+  .level-txt b{color:var(--ink);font-family:'Fredoka',sans-serif;font-size:15px;}
+  .xp-wrap{flex:1;min-width:140px;}
+  .xp-top{display:flex;justify-content:space-between;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:var(--muted);margin-bottom:5px;}
+  .xp-bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;}
+  .xp-fill{height:100%;background:linear-gradient(90deg,var(--green),#7CE01A);width:0%;transition:width .4s ease;border-radius:8px;}
+  .streak-chip{
+    display:flex;align-items:center;gap:6px;flex:none;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--orange-dark);
+    background:#FFF1DA;border:2px solid var(--orange);border-radius:20px;padding:7px 14px;
+  }
+  .streak-chip .flame{display:inline-block;animation:flicker 1.4s ease-in-out infinite;}
+  @keyframes flicker{
+    0%,100%{transform:scale(1) rotate(0deg);}
+    50%{transform:scale(1.15) rotate(-6deg);}
+  }
+  .game-toast{
+    max-height:0;overflow:hidden;opacity:0;
+    background:var(--purple);border:2px solid var(--purple-dark);color:#fff;
+    border-radius:14px;font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:14px;padding:0 16px;margin-top:0;text-align:center;
+    transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .game-toast.show{max-height:60px;opacity:1;padding:12px 16px;margin-top:14px;}
+
+  /* ---- Confetti ---- */
+  .confetti-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999;}
+  .confetti-piece{
+    position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;
+    animation-name:confetti-fall;animation-timing-function:ease-in;animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(420deg);opacity:0.9;}
+  }
+
+  nav.tabs{
+    display:flex;gap:10px;margin:26px 0 24px;flex-wrap:wrap;
+  }
+  nav.tabs button{
+    background:var(--card);border:2px solid var(--line);border-bottom:4px solid var(--line);
+    color:var(--muted);font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;
+    padding:10px 18px;border-radius:14px;cursor:pointer;
+    transition:transform .08s ease, border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button:active{transform:translateY(3px);}
+  nav.tabs button.active{
+    color:#fff;background:var(--blue);border-color:var(--blue-dark);border-bottom-color:var(--blue-dark);
+  }
+  section.view{display:none;}
+  section.view.active{display:block;}
+
+  /* ---- Logger ---- */
+  .logger-form{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:end;
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:18px;margin-bottom:28px;box-shadow:0 3px 0 var(--line);
+  }
+  .field label{
+    display:block;font-family:'Fredoka',sans-serif;font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;font-weight:600;
+  }
+  .field select, .field input{
+    width:100%;background:var(--bg);border:2px solid var(--line);color:var(--ink);
+    padding:10px 12px;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;
+  }
+  .field select:focus, .field input:focus{outline:none;border-color:var(--blue);}
+  .field input::placeholder{color:var(--muted);font-weight:400;}
+  #saveEntry{
+    background:var(--green);border:none;border-bottom:4px solid var(--green-dark);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;
+    padding:11px 20px;border-radius:14px;cursor:pointer;font-size:14px;white-space:nowrap;
+    transition:transform .08s ease;
+  }
+  #saveEntry:hover{background:#63D609;}
+  #saveEntry:active{transform:translateY(3px);border-bottom-width:0;}
+  .hist-title{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;margin:0 0 12px;color:var(--ink);
+  }
+  table.hist{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:var(--radius);overflow:hidden;border:2px solid var(--line);}
+  table.hist th{
+    text-align:left;font-family:'Fredoka',sans-serif;font-size:11px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+    padding:10px 12px;border-bottom:2px solid var(--line);font-weight:600;background:#FBF3E2;
+  }
+  table.hist td{padding:11px 12px;border-bottom:1px solid var(--line);font-weight:700;}
+  table.hist tr:last-child td{border-bottom:none;}
+  table.hist td.num{font-family:'Fredoka',sans-serif;color:var(--green-dark);white-space:nowrap;}
+  table.hist td.date{color:var(--muted);font-size:12.5px;white-space:nowrap;font-weight:700;}
+  .del-btn{
+    background:#FFEAEA;border:2px solid var(--red);color:var(--red-dark);
+    width:30px;height:30px;border-radius:10px;cursor:pointer;font-size:13px;line-height:1;font-weight:700;
+  }
+  .del-btn:hover{background:var(--red);color:#fff;}
+  .empty-hist{color:var(--muted);font-size:13.5px;padding:20px 4px;font-weight:700;}
+  .empty-card{
+    background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);
+    padding:34px 20px;text-align:center;
+  }
+  .empty-card .sad-mascot{width:76px;height:76px;margin:0 auto 12px;display:block;animation:sad-sway 3s ease-in-out infinite;}
+  @keyframes sad-sway{
+    0%,100%{transform:rotate(-3deg) translateY(0);}
+    50%{transform:rotate(3deg) translateY(2px);}
+  }
+  .empty-card p{margin:0;color:var(--muted);font-weight:700;font-size:14px;}
+  .empty-card p.big{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--ink);font-size:16px;margin-bottom:4px;}
+  @media(max-width:640px){
+    .logger-form{grid-template-columns:1fr 1fr;}
+    #saveEntry{grid-column:1/-1;}
+  }
+
+  /* ---- Ladder ---- */
+  .ladder-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px;}
+  .ladder{
+    display:flex;flex-direction:column-reverse;gap:6px;
+    padding:16px 12px;background:var(--card);border-radius:var(--radius);
+    border:2px solid var(--line);box-shadow:0 3px 0 var(--line);
+  }
+  .rung{
+    width:38px;height:22px;border-radius:11px;
+    background:var(--bg);border:2px solid var(--line);border-bottom-width:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;color:var(--muted);
+    cursor:pointer;transition:transform .12s ease;
+  }
+  .rung:hover{transform:scale(1.12) translateY(-1px);}
+  .rung:active{transform:translateY(2px);}
+  .rung.current{
+    background:var(--gold);border-color:var(--gold-dark);color:#5A4400;
+    box-shadow:0 0 0 4px #FFE9A8;animation:pulse 1.6s ease-in-out infinite;
+  }
+  .rung.past{background:var(--green);border-color:var(--green-dark);color:#fff;}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 4px #FFE9A8;}
+    50%{box-shadow:0 0 0 8px #FFF3CC;}
+  }
+  .phase-nav{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .phase-card{
+    background:var(--card);border:2px solid var(--line);border-bottom:4px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;cursor:pointer;transition:transform .1s ease, border-color .15s ease;
+  }
+  .phase-card:hover{transform:translateY(-2px);}
+  .phase-card.active{border-color:var(--blue);border-bottom-color:var(--blue-dark);background:#EAF7FF;}
+  .phase-card .pn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;color:var(--blue-dark);margin:0 0 4px;}
+  .phase-card h4{margin:0 0 4px;font-family:'Fredoka',sans-serif;font-size:15px;font-weight:600;}
+  .phase-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.4;font-weight:700;}
+
+  .week-label{
+    font-family:'Fredoka',sans-serif;font-size:14px;color:var(--muted);font-weight:600;
+    margin-bottom:8px;
+  }
+  .week-label b{color:var(--blue-dark);}
+
+  .rule-box{
+    background:#EAF7FF;border:2px solid var(--blue);border-radius:var(--radius);
+    padding:14px 18px;margin-bottom:20px;
+    font-size:14px;line-height:1.6;color:var(--ink);font-weight:700;
+  }
+  .rule-box b{color:var(--blue-dark);font-family:'Fredoka',sans-serif;}
+
+  .exercise-card{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px 6px;margin-bottom:22px;box-shadow:0 3px 0 var(--line);
+  }
+  .ex-head, .ex-row{
+    display:grid;grid-template-columns:1.6fr 0.5fr 0.85fr 0.95fr 2.3fr auto;
+    gap:10px;align-items:start;
+  }
+  .ex-head{
+    font-family:'Fredoka',sans-serif;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);font-weight:600;padding-bottom:8px;margin-bottom:2px;border-bottom:2px solid var(--line);
+  }
+  .ex-row{
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;
+  }
+  .ex-row:last-of-type{border-bottom:none;}
+  .ex-name{font-weight:800;}
+  .ex-val{font-family:'Fredoka',sans-serif;color:var(--green-dark);font-weight:600;}
+  .ex-note{color:var(--muted);font-size:12.5px;font-weight:700;}
+  .ex-val::before, .ex-note::before{content:none;}
+  .group-tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:600;
+    color:var(--purple-dark);text-transform:uppercase;letter-spacing:.03em;
+    margin:0 0 10px;background:#F5E9FF;padding:4px 12px;border-radius:20px;
+  }
+
+  /* ---- Edit mode: shared controls ---- */
+  .icon-btn{
+    background:var(--card);border:1.5px solid var(--line);border-radius:8px;
+    width:27px;height:27px;cursor:pointer;font-size:12px;margin-right:4px;line-height:1;
+  }
+  .icon-btn:hover{border-color:var(--gold-dark);}
+  .icon-btn.save-btn{background:var(--green);border-color:var(--green-dark);color:#fff;}
+  .icon-btn.del-btn-row, .icon-btn.cancel-btn{color:var(--red-dark);}
+  .edit-input{
+    width:100%;background:var(--bg);border:2px solid var(--line);border-radius:8px;
+    padding:6px 8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:var(--ink);
+  }
+  .edit-input:focus{outline:none;border-color:var(--blue);}
+  .num-input{font-family:'Fredoka',sans-serif;}
+  .edit-actions{white-space:nowrap;}
+  .add-row-btn{
+    display:block;background:none;border:2px dashed var(--line);color:var(--muted);border-radius:12px;
+    padding:9px 14px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;cursor:pointer;
+    margin:2px 0 20px;width:100%;text-align:center;
+  }
+  .add-row-btn:hover{border-color:var(--gold-dark);color:var(--ink);}
+  .add-form{
+    display:grid;grid-template-columns:1.4fr 0.7fr 1fr 1fr 1.4fr;gap:8px;align-items:center;
+    background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:20px;
+  }
+  .add-form-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:2px;}
+  .reset-default-btn{
+    background:none;border:none;color:var(--muted);font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;margin-bottom:16px;
+  }
+  .reset-default-btn:hover{color:var(--red-dark);}
+  .task-edit-form{
+    display:grid;grid-template-columns:0.8fr 1.4fr 1.8fr auto;gap:8px;align-items:center;
+    background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;margin-bottom:7px;
+  }
+  .reminder-badge{
+    display:inline-flex;align-items:center;gap:3px;font-family:'Fredoka',sans-serif;font-size:10.5px;font-weight:600;
+    color:var(--blue-dark);background:#EAF7FF;padding:2px 8px;border-radius:10px;margin-left:8px;
+  }
+  .bell-toggle{
+    flex:none;background:var(--bg);border:2px solid var(--line);border-radius:8px;
+    width:32px;height:32px;font-size:14px;cursor:pointer;opacity:0.55;
+    transition:opacity .15s ease, border-color .15s ease;
+  }
+  .bell-toggle:hover{opacity:1;}
+  .bell-toggle.on{opacity:1;border-color:var(--blue);background:#EAF7FF;}
+  .notif-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:10px 16px;margin-bottom:16px;font-size:12.5px;color:var(--muted);font-weight:600;
+  }
+  .notif-banner button{
+    background:var(--blue);border:none;border-bottom:3px solid var(--blue-dark);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;padding:6px 14px;border-radius:10px;cursor:pointer;
+  }
+  .tier-badge{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-size:10px;font-weight:600;
+    padding:2px 7px;border-radius:8px;margin-left:6px;vertical-align:middle;
+  }
+  .tier-badge.tier-1{background:#E9FBD8;color:var(--green-dark);}
+  .tier-badge.tier-2{background:#E3F6FF;color:var(--blue-dark);}
+  .tier-badge.tier-3{background:#FFF1DA;color:var(--orange-dark);}
+
+  .sciatica-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#FFF1DA;border:2px solid var(--orange);border-radius:var(--radius);
+    padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:700;
+  }
+  .sciatica-note .icon{font-size:20px;flex:none;line-height:1;}
+
+  /* ---- Checklist ---- */
+  .day-picker{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .day-picker button{
+    background:var(--card);border:2px solid var(--line);border-bottom:4px solid var(--line);color:var(--muted);
+    font-family:'Fredoka',sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:14px;cursor:pointer;
+    transition:transform .08s ease;
+  }
+  .day-picker button:active{transform:translateY(3px);}
+  .day-picker button.active{color:#fff;background:var(--orange);border-color:var(--orange-dark);border-bottom-color:var(--orange-dark);}
+  .date-note{font-size:12px;color:var(--muted);margin-bottom:18px;font-family:'Fredoka',sans-serif;font-weight:600;}
+
+  .progress-bar{height:14px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#7CE01A);width:0%;transition:width .3s ease;border-radius:10px;}
+
+  .block{margin-bottom:18px;}
+  .block-time{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;color:var(--blue-dark);
+    margin:0 0 8px;background:#EAF7FF;display:inline-block;padding:3px 12px;border-radius:20px;
+  }
+  .task{
+    display:flex;align-items:flex-start;gap:12px;padding:12px 15px;
+    background:var(--card);border:2px solid var(--line);border-radius:14px;
+    margin-bottom:7px;cursor:pointer;transition:transform .08s ease, border-color .15s ease, background .15s ease;
+  }
+  .task:hover{transform:translateY(-1px);border-color:#D9CDA8;}
+  .task:active{transform:translateY(1px);}
+  .task.done{background:#F0FBE4;border-color:var(--green);}
+  .task .box{
+    width:22px;height:22px;border-radius:7px;border:2.5px solid var(--muted);
+    flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:transparent;font-weight:800;
+  }
+  .task.done .box{background:var(--green);border-color:var(--green-dark);color:#fff;animation:pop .3s ease;}
+  @keyframes pop{
+    0%{transform:scale(0.5) rotate(-15deg);}
+    60%{transform:scale(1.2) rotate(5deg);}
+    100%{transform:scale(1) rotate(0deg);}
+  }
+  .task .txt{font-size:14.5px;line-height:1.5;font-weight:700;}
+  .task.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted);}
+  .task .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:600;}
+
+  .reset-row{margin-top:24px;display:flex;justify-content:flex-end;}
+  .reset-row button{
+    background:none;border:2px solid var(--line);color:var(--muted);font-family:'Fredoka',sans-serif;
+    font-size:12px;font-weight:600;padding:9px 16px;border-radius:12px;cursor:pointer;
+  }
+  .reset-row button:hover{border-color:var(--red);color:var(--red-dark);}
+
+  footer.credit{
+    text-align:center;padding:26px 0 10px;color:var(--muted);
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;
+  }
+
+  @media(max-width:640px){
+    .ladder-row{flex-direction:column;}
+    .phase-nav{grid-template-columns:repeat(2,1fr);}
+    .ex-head{display:none;}
+    .ex-row{grid-template-columns:1fr;gap:2px;padding:12px 0;}
+    .ex-name{font-size:14.5px;margin-bottom:2px;}
+    .ex-val{display:inline-block;margin-right:14px;font-size:12.5px;}
+    .ex-val::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600;}
+    .ex-note{display:block;margin-top:4px;}
+    .ex-note::before{content:"Note: ";color:var(--muted);font-weight:600;}
+    .ex-row .edit-actions{margin-top:8px;}
+    .exercise-card{padding:12px 14px 4px;}
+    .add-form, .task-edit-form{grid-template-columns:1fr;}
+    .add-form-actions, .task-edit-form .edit-actions{justify-content:flex-start;margin-top:4px;}
+  }
+
+  /* ======================================================================
+     CALM THEME — a quieter alternate skin. Toggled via body.theme-calm.
+     Most colors re-theme automatically since components already reference
+     the CSS custom properties below; a handful of hardcoded backgrounds
+     get explicit overrides underneath.
+     ====================================================================== */
+  body.theme-calm{
+    --bg:#14181F; --card:#1B212B; --line:#2B3342; --ink:#ECE8E0; --muted:#8B93A0;
+    --green:#D9A441; --green-dark:#B98A34;
+    --blue:#D9A441; --blue-dark:#B98A34;
+    --gold:#D9A441; --gold-dark:#B98A34;
+    --orange:#D9A441; --orange-dark:#B98A34;
+    --red:#C1633B; --red-dark:#A34F2E;
+    --purple:#2B3342; --purple-dark:#2B3342;
+    --radius:10px;
+  }
+  body.theme-calm, body.theme-calm *{ animation:none !important; font-family:'Inter',sans-serif !important; }
+  body.theme-calm h1,
+  body.theme-calm .hist-title,
+  body.theme-calm .phase-card h4,
+  body.theme-calm .level-txt b{ font-family:'Fraunces',serif !important; font-weight:600 !important; }
+  body.theme-calm .sub{ font-weight:400; }
+  body.theme-calm .eyebrow{ font-weight:600; text-transform:uppercase; letter-spacing:.08em; font-size:11px; }
+
+  body.theme-calm .mascot,
+  body.theme-calm .comic-bubble,
+  body.theme-calm .sad-mascot{ display:none !important; }
+
+  body.theme-calm .stats-bar,
+  body.theme-calm .logger-form{ box-shadow:none; }
+  body.theme-calm nav.tabs button,
+  body.theme-calm .day-picker button,
+  body.theme-calm #saveEntry{ border-bottom-width:2px; }
+  body.theme-calm .rung{ border-bottom-width:2px; }
+  body.theme-calm .rung.current{ box-shadow:0 0 0 3px rgba(217,164,65,0.25); }
+
+  body.theme-calm .streak-chip,
+  body.theme-calm .sciatica-note,
+  body.theme-calm .task.done,
+  body.theme-calm .phase-card.active,
+  body.theme-calm .rule-box,
+  body.theme-calm .group-tag,
+  body.theme-calm .reminder-badge,
+  body.theme-calm .bell-toggle.on,
+  body.theme-calm .del-btn{ background:var(--card); }
+
+  body.theme-calm .ex-head,
+  body.theme-calm table.hist th{ color:var(--muted); }
+
+  body.theme-calm .tier-badge{ background:var(--card); border:1px solid var(--line); color:var(--muted); }
+
+  body.theme-calm .xp-fill,
+  body.theme-calm .progress-fill{ background:var(--gold); }
+
+  body.theme-calm .game-toast{ background:var(--card); border-color:var(--line); color:var(--ink); text-align:left; }
+
+  body.theme-calm .level-badge{ color:#3A2C0F; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="header-actions">
+      <button id="editToggle" class="theme-toggle" aria-label="Toggle edit mode">✏️ Edit mode</button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">🌙 Calm mode</button>
+    </div>
+    <div class="header-top">
+      <svg class="mascot" id="mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="83" rx="21" ry="16" fill="#E23636"/>
+        <ellipse cx="50" cy="86" rx="12" ry="9" fill="#1C4E9C"/>
+        <ellipse cx="23" cy="82" rx="6.5" ry="9" fill="#E23636" transform="rotate(-18 23 82)"/>
+        <ellipse cx="77" cy="82" rx="6.5" ry="9" fill="#E23636" transform="rotate(18 77 82)"/>
+        <ellipse cx="41" cy="97" rx="7.5" ry="5" fill="#1C4E9C"/>
+        <ellipse cx="59" cy="97" rx="7.5" ry="5" fill="#1C4E9C"/>
+        <circle cx="50" cy="43" r="28" fill="#E23636"/>
+        <path d="M27 31 Q50 22 73 31" stroke="#8f1f1f" stroke-width="1.1" opacity="0.35" fill="none"/>
+        <path d="M22 45 Q50 38 78 45" stroke="#8f1f1f" stroke-width="1.1" opacity="0.3" fill="none"/>
+        <path d="M50 16 L50 70" stroke="#8f1f1f" stroke-width="1" opacity="0.3"/>
+        <ellipse cx="27" cy="53" rx="5" ry="3" fill="#FF9B9B" opacity="0.75"/>
+        <ellipse cx="73" cy="53" rx="5" ry="3" fill="#FF9B9B" opacity="0.75"/>
+        <ellipse cx="38" cy="42" rx="9.5" ry="11.5" fill="#fff" stroke="#111" stroke-width="2.2"/>
+        <ellipse cx="62" cy="42" rx="9.5" ry="11.5" fill="#fff" stroke="#111" stroke-width="2.2"/>
+        <circle cx="39" cy="44" r="4.3" fill="#111"/>
+        <circle cx="63" cy="44" r="4.3" fill="#111"/>
+        <circle cx="41" cy="41" r="1.4" fill="#fff"/>
+        <circle cx="65" cy="41" r="1.4" fill="#fff"/>
+        <path d="M41 58 Q50 63 59 58" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Weeks 01–24 · Gym + HR Placement Prep</p>
+        <h1>The Ladder</h1>
+      </div>
+      <div class="comic-bubble" id="mascotBubble">Your friendly neighborhood gym buddy! Tap me 👋</div>
+    </div>
+    <p class="sub">One program, one climb. Six phases of progressive overload on the left, the daily rhythm on the right. Tick what you finish — it's saved for today, every day.</p>
+
+    <div class="stats-bar">
+      <div class="stat-level">
+        <div class="level-badge"><span class="lv-num" id="levelNum">1</span></div>
+        <div class="level-txt"><b id="levelName">Rookie</b><br>Level <span id="levelNum2">1</span></div>
+      </div>
+      <div class="xp-wrap">
+        <div class="xp-top"><span id="xpNow">0 XP</span><span id="xpToGo">150 to next level</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+      <div class="streak-chip"><span class="flame">🔥</span><span id="streakNum">0</span>&nbsp;day streak</div>
+    </div>
+    <div class="game-toast" id="gameToast"></div>
+  </header>
+
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <nav class="tabs">
+    <button class="active" data-tab="program">24-week program</button>
+    <button data-tab="checklist">Daily checklist</button>
+    <button data-tab="logger">Workout logger</button>
+  </nav>
+
+  <!-- ================= PROGRAM VIEW ================= -->
+  <section class="view active" id="view-program">
+
+    <div class="ladder-row">
+      <div class="ladder" id="ladder"></div>
+      <div class="phase-nav" id="phaseNav"></div>
+    </div>
+
+    <div class="week-label">Week <b id="weekNum">1</b> of 24 &nbsp;·&nbsp; Phase <span id="phaseNum">1</span> of 6</div>
+
+    <div class="sciatica-note">
+      <span class="icon">⚠️</span>
+      <span><b>Sciatica watch-out:</b> Dead Bug and Bird Dog are two of the safest core exercises that exist — your spine barely moves, so there's nothing to flex or twist against. Pallof Press builds real oblique strength standing tall with zero spinal flexion. Farmer Carry stays upright and neutral-spine too. Cat-Cow is a gentle, breath-led flow rather than a strength move — it's often used to ease sciatic tension, not aggravate it, as long as you keep it slow and pain-free. If any exercise ever sends pain down the leg or into the glute, stop it and swap in something a doctor's cleared instead — don't push through it.</span>
+    </div>
+
+    <div class="rule-box" id="phaseRule"></div>
+
+    <div id="planTables"></div>
+
+  </section>
+
+  <!-- ================= CHECKLIST VIEW ================= -->
+  <section class="view" id="view-checklist">
+
+    <div class="notif-banner" id="notifBanner">
+      <span id="notifBannerText">🔔 Turn on reminders and tasks with a bell icon will notify you at their set time — while this app is open or running in the background.</span>
+      <button id="notifEnableBtn">Enable reminders</button>
+    </div>
+
+    <div class="day-picker" id="dayPicker">
+      <button data-day="weekday" class="active">Mon–Fri</button>
+      <button data-day="saturday">Saturday</button>
+      <button data-day="sunday">Sunday</button>
+    </div>
+    <p class="date-note" id="dateNote"></p>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="checklistBlocks"></div>
+
+    <div class="reset-row"><button id="resetBtn">Clear today's ticks</button></div>
+
+  </section>
+
+  <!-- ================= LOGGER VIEW ================= -->
+  <section class="view" id="view-logger">
+
+    <div class="logger-form">
+      <div class="field">
+        <label for="logExercise">Choose exercise</label>
+        <select id="logExercise"></select>
+      </div>
+      <div class="field">
+        <label for="logWeight">Weight (kg)</label>
+        <input type="number" id="logWeight" step="0.5" min="0" placeholder="20">
+      </div>
+      <div class="field">
+        <label for="logReps">Reps achieved</label>
+        <input type="text" id="logReps" placeholder="e.g. 12, 11">
+      </div>
+      <button id="saveEntry">Save entry</button>
+    </div>
+
+    <h3 class="hist-title">History log</h3>
+    <div id="histWrap"></div>
+
+  </section>
+
+</div>
+
+<footer class="credit">
+  made with 💛 by Anubhav :)
+</footer>
+
+<script>
+/* ---------------- Local storage wrapper ----------------
+   This file runs as a standalone page in your own browser, so it saves
+   its data with the browser's built-in localStorage — everything stays
+   on this device, tied to wherever this file is opened from. */
+const localStore = {
+  get(key){
+    const v = localStorage.getItem(key);
+    return v === null ? null : { value: v };
+  },
+  set(key, value){
+    localStorage.setItem(key, value);
+    return { value };
+  }
+};
+
+// Generic load/save for user-editable data (the 24-week program and the
+// daily checklist). Falls back to — and never mutates — the built-in
+// defaults, so "Reset to default" always has something real to reset to.
+function loadCustom(key, fallback){
+  try{
+    const res = localStore.get(key);
+    if(res) return JSON.parse(res.value);
+  }catch(e){}
+  return JSON.parse(JSON.stringify(fallback));
+}
+function saveCustom(key, data){
+  try{ localStore.set(key, JSON.stringify(data)); }catch(e){ console.error('Storage error', e); }
+}
+
+/* ---------------- Theme toggle (Playful / Calm) ---------------- */
+const THEME_KEY = 'ladder-theme';
+function applyTheme(theme){
+  document.body.classList.toggle('theme-calm', theme === 'calm');
+  document.getElementById('themeToggle').textContent = theme === 'calm' ? '🎮 Playful mode' : '🌙 Calm mode';
+}
+(function initTheme(){
+  let saved = 'playful';
+  try{
+    const stored = localStorage.getItem(THEME_KEY);
+    if(stored) saved = stored;
+  }catch(e){}
+  applyTheme(saved);
+})();
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const next = document.body.classList.contains('theme-calm') ? 'playful' : 'calm';
+  applyTheme(next);
+  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+});
+
+/* ---------------- Edit mode (Program + Checklist) ---------------- */
+let editMode = false;
+function escapeAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+document.getElementById('editToggle').addEventListener('click', ()=>{
+  editMode = !editMode;
+  const btn = document.getElementById('editToggle');
+  btn.classList.toggle('on', editMode);
+  btn.textContent = editMode ? '✓ Editing — tap to finish' : '✏️ Edit mode';
+  renderPlan();
+  renderChecklist();
+});
+
+/* ---------------- DATA: 24-week phase program ---------------- */
+const defaultPhases = [
+  {
+    range:[1,4], title:"Foundation", tag:"Groove the pattern",
+    rule:"<b>Rule:</b> 2 sets on everything, mid-range reps, lighter end of each weight band. The only job this month is clean form and full range of motion — don't chase weight yet.",
+    rows:[
+      {group:"Push / Pull", items:[
+        ["Chest Press","2","10–12","15–20 kg","Learn the groove, controlled tempo"],
+        ["Lat Pulldown","2","10–12","20–25 kg","Full stretch at top, squeeze at bottom"],
+        ["Cable Row","2","10–12","20–25 kg","Neutral spine, shoulders down, no rounding"],
+        ["Shoulder Press","2","10–12","10–15 kg","Light end — protect the shoulder joint"],
+        ["Lateral Raise","2","12–15","3–5 kg/hand","Slight bend in elbow, no swinging"],
+      ]},
+      {group:"Arms", items:[
+        ["Triceps Pushdown","2","10–12","7.5–10 kg","Elbows pinned at sides, full lockout, no elbow flare"],
+        ["Bicep Curl","2","10–12","5–7.5 kg/hand","Elbows pinned to sides"],
+        ["Hammer Curl","2","10–12","5–7.5 kg/hand","Neutral grip, slow negative"],
+        ["Reverse Curl","2","10–12","2.5–5 kg/hand","Light — forearm/elbow tendons need time"],
+        ["Concentration Curl","2","10–12","5–7.5 kg/hand","Seated, elbow braced on inner thigh, squeeze at the top"],
+      ]},
+      {group:"Core & carry", items:[
+        ["Farmer Carry","2","20–30 sec","7.5–10 kg/hand","Ribs down, walk tall — sciatica-friendly load"],
+        ["Pallof Press","2","10–12/side","10–15 kg","Standing, press straight out, resist rotation — no spinal flexion"],
+        ["Bird Dog","2","8–10/side","Bodyweight","Reach long through fingertips and heel, hips stay square"],
+        ["Dead Bug","2","8–10/side","Bodyweight","Lower back stays pressed flat into the floor — that's the whole rule"],
+        ["Cat-Cow","2","8–10 cycles","Bodyweight","Slow, breath-led flow — inhale into cow, exhale into cat"],
+      ]},
+    ]
+  },
+  {
+    range:[5,8], title:"Double progression", tag:"Reps first, then load",
+    rule:"<b>Rule:</b> once both sets hit the top of the rep range with 2 reps left in reserve, add the smallest possible increment — 2.5–5&nbsp;kg on machines/cables, 1–2.5&nbsp;kg per dumbbell — and drop back to the bottom of the rep range. Everything still 2 sets. For the core moves, control is the progression — slow down before you add reps.",
+    rows:[
+      {group:"Push / Pull", items:[
+        ["Chest Press","2","10–12","15–20 kg → +2.5–5 kg","Progress when 2×12 feels controlled"],
+        ["Lat Pulldown","2","10–12","20–25 kg → +2.5–5 kg","Same progression"],
+        ["Cable Row","2","10–12","20–25 kg → +2.5–5 kg","Same progression, spine stays neutral"],
+        ["Shoulder Press","2","10–12","10–15 kg → +1–2.5 kg","Go slower here than chest/back"],
+        ["Lateral Raise","2","12–15","3–5 kg → +0.5–1 kg","Bump only once 2×15 feels easy"],
+      ]},
+      {group:"Arms", items:[
+        ["Triceps Pushdown","2","10–12","7.5–10 kg → +2.5 kg","Same double-progression rule"],
+        ["Bicep Curl","2","10–12","5–7.5 kg → +1–2.5 kg","Same progression"],
+        ["Hammer Curl","2","10–12","5–7.5 kg → +1–2.5 kg","Same progression"],
+        ["Reverse Curl","2","10–12","2.5–5 kg → +0.5–1 kg","Small jumps only"],
+        ["Concentration Curl","2","10–12","5–7.5 kg → +1–2.5 kg","Same progression"],
+      ]},
+      {group:"Core & carry", items:[
+        ["Farmer Carry","2","30–40 sec","7.5–10 kg → +2.5–5 kg","Add weight once 30 sec is easy, not before"],
+        ["Pallof Press","2","10–12/side → 12/side","10–15 kg → +2.5–5 kg","Add weight once form stays dead-still"],
+        ["Bird Dog","2","10–12/side","Bodyweight","Add a 2 sec hold at full extension"],
+        ["Dead Bug","2","10–12/side","Bodyweight","Slow it down before adding reps — that's the real progression"],
+        ["Cat-Cow","2","10–12 cycles","Bodyweight","Add a 1–2 sec hold at each end of the range"],
+      ]},
+    ]
+  },
+  {
+    range:[9,12], title:"Add volume", tag:"Third set on the big lifts",
+    rule:"<b>Rule:</b> add a 3rd set to the three main compound lifts (chest press, lat pulldown, cable row). Everything else stays at 2 sets, still double progression underneath.",
+    rows:[
+      {group:"Push / Pull", items:[
+        ["Chest Press","3","10–12","Current working weight","3rd set can drop 1–2 reps if needed"],
+        ["Lat Pulldown","3","10–12","Current working weight","Same as above"],
+        ["Cable Row","3","10–12","Current working weight","Same as above, spine stays neutral"],
+        ["Shoulder Press","2","10–12","Current working weight","Stays at 2 sets — protect the shoulder joint"],
+        ["Lateral Raise","2","12–15","Current working weight","Continue double progression"],
+      ]},
+      {group:"Arms", items:[
+        ["Triceps Pushdown","2","10–12","Current working weight","Continue double progression"],
+        ["Bicep Curl","2","10–12","Current working weight","Continue double progression"],
+        ["Hammer Curl","2","10–12","Current working weight","Continue double progression"],
+        ["Reverse Curl","2","10–12","Current working weight","Continue double progression"],
+        ["Concentration Curl","2","10–12","Current working weight","Continue double progression"],
+      ]},
+      {group:"Core & carry", items:[
+        ["Farmer Carry","2","40–50 sec","Current working weight","Push toward 50 sec before next jump"],
+        ["Pallof Press","2","12–15/side","Current working weight","Add weight once you can't be pushed off balance"],
+        ["Bird Dog","2","12/side","Bodyweight","Add a slow 3 sec hold at the top"],
+        ["Dead Bug","2","12–15/side","Bodyweight","Add a 1–2 sec pause at full extension"],
+        ["Cat-Cow","2","12–15 cycles","Bodyweight","Slow it down further — 3 sec per phase of the movement"],
+      ]},
+    ]
+  },
+  {
+    range:[13,16], title:"Intensity", tag:"Tighter rest, harder finishes",
+    rule:"<b>Rule:</b> cut rest on isolation work (curls, lateral raise, pushdown) to 45–60 sec so density goes up. Keep full rest (90–120 sec) on the compound lifts — they're still adding load.",
+    rows:[
+      {group:"Push / Pull", items:[
+        ["Chest Press","3","8–10","Heavier end of band","Slightly fewer reps, more load"],
+        ["Lat Pulldown","3","8–10","Heavier end of band","Same"],
+        ["Cable Row","3","8–10","Heavier end of band","Same, spine stays neutral"],
+        ["Shoulder Press","2","10–12","Continue progression","Keep full rest here (shoulder joint)"],
+        ["Lateral Raise","2","12–15","Continue progression","45–60 sec rest between sets"],
+      ]},
+      {group:"Arms — 45–60 sec rest", items:[
+        ["Triceps Pushdown","2","10–12","Continue progression","45–60 sec rest"],
+        ["Bicep Curl","2","10–12","Continue progression","45–60 sec rest"],
+        ["Hammer Curl","2","10–12","Continue progression","45–60 sec rest"],
+        ["Reverse Curl","2","10–12","Continue progression","45–60 sec rest"],
+        ["Concentration Curl","2","10–12","Continue progression","45–60 sec rest"],
+      ]},
+      {group:"Core & carry", items:[
+        ["Farmer Carry","2","50–60 sec","Continue progression","Grip is the limiter now, not legs"],
+        ["Pallof Press","2","15/side","Continue progression","Slow the release — that's what builds the anti-rotation strength"],
+        ["Bird Dog","2","12–15/side","Bodyweight or light band","Add a light resistance band around hands/feet if steady"],
+        ["Dead Bug","2","15/side","Bodyweight or light ankle weight","Add light ankle weights only if your lower back stays glued down"],
+        ["Cat-Cow","2","15 cycles","Bodyweight","Use this as an active reset between the harder core sets"],
+      ]},
+    ]
+  },
+  {
+    range:[17,20], title:"Peak", tag:"Heaviest working sets of the block",
+    rule:"<b>Rule:</b> top of your weight band on every compound lift, still 2 reps in reserve — this is not a max-out, it's the heaviest sustainable working weight. If exams are heavy this fortnight, it's fine to hold weight steady rather than push.",
+    rows:[
+      {group:"Push / Pull", items:[
+        ["Chest Press","3","6–8","Top of current band","Heaviest clean weight, form stays strict"],
+        ["Lat Pulldown","3","6–8","Top of current band","Same"],
+        ["Cable Row","3","6–8","Top of current band","Same, spine stays neutral"],
+        ["Shoulder Press","2","8–10","Top of current band","Still cautious on reps here"],
+        ["Lateral Raise","2","12–15","Continue progression","Hold if shoulders feel cranky"],
+      ]},
+      {group:"Arms", items:[
+        ["Triceps Pushdown","2","8–10","Top of current band","Heaviest clean weight"],
+        ["Bicep Curl","2","8–10","Top of current band","Heaviest clean weight"],
+        ["Hammer Curl","2","8–10","Top of current band","Heaviest clean weight"],
+        ["Reverse Curl","2","10–12","Continue progression","Small loads only, protect the elbow"],
+        ["Concentration Curl","2","8–10","Top of current band","Heaviest clean weight, full peak squeeze"],
+      ]},
+      {group:"Core & carry", items:[
+        ["Farmer Carry","2","60 sec","Heaviest comfortable pair","This is close to the ceiling for this block"],
+        ["Pallof Press","2","15–20/side","Top of current band","Heaviest clean weight, torso stays completely still"],
+        ["Bird Dog","2","15/side","Bodyweight or light band","Strength-endurance finisher, not a max-effort move"],
+        ["Dead Bug","2","15–20/side","Bodyweight or light ankle weight","Slow eccentric — 3 sec out, 3 sec back"],
+        ["Cat-Cow","2","15–20 cycles","Bodyweight","Still just a smooth, easy flow — this one never needs to feel hard"],
+      ]},
+    ]
+  },
+  {
+    range:[21,24], title:"Deload & reset", tag:"Week 21 light, then rebuild",
+    rule:"<b>Rule:</b> week 21 — drop every weight by about 40% and use 2 sets across the board, just moving well. Weeks 22–24 — climb back to your week-20 numbers; if you get there early, that's your new baseline for the next 24-week block.",
+    rows:[
+      {group:"Week 21 — deload", items:[
+        ["All lifts","2","10–12","≈60% of week-20 weight","Focus on tempo and breathing, not effort"],
+        ["Cat-Cow / Dead Bug / Bird Dog","2","Comfortable range","Bodyweight","Mobility-first, no pushing to failure"],
+      ]},
+      {group:"Weeks 22–24 — rebuild (tier order)", items:[
+        ["Chest Press / Lat Pulldown / Cable Row","3","8–12","Climb back to week-20 weight","Re-earn the top weight across the big lifts, don't jump straight there"],
+        ["Shoulder Press / Lateral Raise","2","10–15","Climb back to week-20 weight","Same"],
+        ["Farmer Carry / Pallof Press","2","Up to 60 sec / 15–20 per side","Climb back to week-20 level","Same"],
+        ["Dead Bug / Bird Dog / Cat-Cow","2","Top of week-20 range","Bodyweight","By week 24, reassess and plan the next block"],
+        ["Curls / Pushdown / Concentration Curl","2","8–12","Climb back to week-20 weight","Same"],
+      ]},
+    ]
+  },
+];
+
+let phases = loadCustom('custom:phases', defaultPhases);
+
+let currentWeek = 1;
+
+function renderLadder(){
+  const ladder = document.getElementById('ladder');
+  ladder.innerHTML = '';
+  for(let w=1; w<=24; w++){
+    const r = document.createElement('div');
+    r.className = 'rung' + (w===currentWeek ? ' current' : (w<currentWeek ? ' past' : ''));
+    r.textContent = w;
+    r.title = 'Week ' + w;
+    r.addEventListener('click', ()=>{ currentWeek = w; renderAll(); });
+    ladder.appendChild(r);
+  }
+}
+
+function phaseIndexForWeek(w){
+  return phases.findIndex(p => w >= p.range[0] && w <= p.range[1]);
+}
+
+function renderPhaseNav(){
+  const nav = document.getElementById('phaseNav');
+  nav.innerHTML = '';
+  const activeIdx = phaseIndexForWeek(currentWeek);
+  phases.forEach((p, i)=>{
+    const card = document.createElement('div');
+    card.className = 'phase-card' + (i===activeIdx ? ' active' : '');
+    card.innerHTML = `<p class="pn">Weeks ${p.range[0]}–${p.range[1]}</p><h4>${p.title}</h4><p>${p.tag}</p>`;
+    card.addEventListener('click', ()=>{ currentWeek = p.range[0]; renderAll(); });
+    nav.appendChild(card);
+  });
+}
+
+const tierInfo = {
+  "Chest Press":1, "Lat Pulldown":1, "Cable Row":1, "Shoulder Press":2, "Lateral Raise":3,
+  "Farmer Carry":1, "Pallof Press":1, "Dead Bug":2, "Bird Dog":2, "Cat-Cow":3,
+  "Triceps Pushdown":1, "Bicep Curl":2, "Hammer Curl":2, "Reverse Curl":3, "Concentration Curl":3,
+};
+function tierBadge(name){
+  const t = tierInfo[name];
+  if(!t) return '';
+  return ` <span class="tier-badge tier-${t}">T${t}</span>`;
+}
+
+function categoryOfGroup(label){
+  if(label.indexOf('Push')>-1) return 'pushpull';
+  if(label.indexOf('Arms')>-1) return 'arms';
+  if(label.indexOf('Core')>-1) return 'core';
+  return null; // phase 6's special deload/rebuild groups aren't propagated
+}
+
+function savePhases(){
+  saveCustom('custom:phases', phases);
+  refreshExerciseDropdown();
+}
+
+function deleteExerciseEverywhere(name){
+  if(!confirm(`Remove "${name}" from the program? This takes it out of every phase (and the logger).`)) return;
+  phases.forEach(p=>{
+    p.rows.forEach(g=>{ g.items = g.items.filter(item => item[0] !== name); });
+  });
+  editingKey = null;
+  savePhases();
+  renderPlan();
+}
+
+function addExerciseToAllPhases(category, row){
+  phases.slice(0,5).forEach(p=>{
+    const g = p.rows.find(g => categoryOfGroup(g.group) === category);
+    if(g) g.items.push(row.slice());
+  });
+  savePhases();
+  renderPlan();
+}
+
+function resetPhasesToDefault(){
+  if(!confirm('Reset the entire 24-week program back to default? Any exercises you added or edited will be lost.')) return;
+  phases = JSON.parse(JSON.stringify(defaultPhases));
+  savePhases();
+  renderPlan();
+}
+
+let editingKey = null; // "<groupIndex>-<itemIndex>" of the row currently being edited, or null
+let addingGroupIdx = null; // groupIndex currently showing the "add exercise" form
+
+function openAddExerciseForm(container, group, category, groupIdx){
+  const form = document.createElement('div');
+  form.className = 'add-form';
+  form.innerHTML = `
+    <input class="edit-input" placeholder="Exercise name" id="newExName">
+    <input class="edit-input num-input" placeholder="Sets" id="newExSets" value="2">
+    <input class="edit-input num-input" placeholder="Reps/time" id="newExReps">
+    <input class="edit-input num-input" placeholder="Weight" id="newExWeight">
+    <input class="edit-input" placeholder="Note / description" id="newExNote">
+    <div class="add-form-actions">
+      <button class="icon-btn save-btn" style="width:auto;padding:0 12px;">Add${category?' to all 6 phases':' here'}</button>
+      <button class="icon-btn cancel-btn" style="width:auto;padding:0 12px;">Cancel</button>
+    </div>`;
+  container.appendChild(form);
+  form.querySelector('#newExName').focus();
+  form.querySelector('.save-btn').addEventListener('click', ()=>{
+    const name = form.querySelector('#newExName').value.trim();
+    if(!name) return;
+    const row = [
+      name,
+      form.querySelector('#newExSets').value.trim() || '2',
+      form.querySelector('#newExReps').value.trim() || '10–12',
+      form.querySelector('#newExWeight').value.trim() || 'Bodyweight',
+      form.querySelector('#newExNote').value.trim() || '',
+    ];
+    addingGroupIdx = null;
+    if(category){
+      addExerciseToAllPhases(category, row);
+    }else{
+      group.items.push(row);
+      savePhases();
+      renderPlan();
+    }
+  });
+  form.querySelector('.cancel-btn').addEventListener('click', ()=>{
+    addingGroupIdx = null;
+    renderPlan();
+  });
+}
+
+function renderPlan(){
+  const idx = phaseIndexForWeek(currentWeek);
+  const p = phases[idx];
+  document.getElementById('weekNum').textContent = currentWeek;
+  document.getElementById('phaseNum').textContent = idx+1;
+  document.getElementById('phaseRule').innerHTML = p.rule;
+
+  const container = document.getElementById('planTables');
+  container.innerHTML = '';
+
+  if(editMode){
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'reset-default-btn';
+    resetBtn.textContent = '↺ Reset whole program to default';
+    resetBtn.addEventListener('click', resetPhasesToDefault);
+    container.appendChild(resetBtn);
+  }
+
+  p.rows.forEach((group, gIdx)=>{
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+
+    const tag = document.createElement('div');
+    tag.className = 'group-tag';
+    tag.textContent = group.group;
+    card.appendChild(tag);
+
+    const head = document.createElement('div');
+    head.className = 'ex-head';
+    head.innerHTML = `<span>Exercise</span><span>Sets</span><span>Reps/time</span><span>Weight</span><span>Note</span><span></span>`;
+    card.appendChild(head);
+
+    group.items.forEach((row, iIdx)=>{
+      const rowKey = gIdx + '-' + iIdx;
+      const rowEl = document.createElement('div');
+      rowEl.className = 'ex-row';
+
+      if(editMode && editingKey === rowKey){
+        rowEl.innerHTML = `
+          <input class="edit-input" data-f="0" value="${escapeAttr(row[0])}">
+          <input class="edit-input num-input" data-f="1" value="${escapeAttr(row[1])}">
+          <input class="edit-input num-input" data-f="2" value="${escapeAttr(row[2])}">
+          <input class="edit-input num-input" data-f="3" value="${escapeAttr(row[3])}">
+          <input class="edit-input" data-f="4" value="${escapeAttr(row[4])}">
+          <div class="edit-actions">
+            <button class="icon-btn save-btn" title="Save">✓</button>
+            <button class="icon-btn cancel-btn" title="Cancel">✕</button>
+          </div>`;
+        rowEl.querySelector('.save-btn').addEventListener('click', ()=>{
+          const newRow = [0,1,2,3,4].map(f => rowEl.querySelector(`[data-f="${f}"]`).value.trim());
+          group.items[iIdx] = newRow;
+          editingKey = null;
+          savePhases();
+          renderPlan();
+        });
+        rowEl.querySelector('.cancel-btn').addEventListener('click', ()=>{
+          editingKey = null;
+          renderPlan();
+        });
+      }else{
+        rowEl.innerHTML = `
+          <div class="ex-name">${row[0]}${tierBadge(row[0])}</div>
+          <div class="ex-val" data-label="Sets">${row[1]}</div>
+          <div class="ex-val" data-label="Reps/time">${row[2]}</div>
+          <div class="ex-val" data-label="Weight">${row[3]}</div>
+          <div class="ex-note" data-label="Note">${row[4]}</div>
+          ${editMode ? '<div class="edit-actions"><button class="icon-btn edit-btn" title="Edit">✏️</button><button class="icon-btn del-btn-row" title="Delete everywhere">🗑</button></div>' : '<div></div>'}`;
+        if(editMode){
+          rowEl.querySelector('.edit-btn').addEventListener('click', ()=>{ editingKey = rowKey; renderPlan(); });
+          rowEl.querySelector('.del-btn-row').addEventListener('click', ()=> deleteExerciseEverywhere(row[0]));
+        }
+      }
+      card.appendChild(rowEl);
+    });
+
+    container.appendChild(card);
+
+    if(editMode){
+      if(addingGroupIdx === gIdx){
+        openAddExerciseForm(container, group, categoryOfGroup(group.group), gIdx);
+      }else{
+        const addBtn = document.createElement('button');
+        addBtn.className = 'add-row-btn';
+        const category = categoryOfGroup(group.group);
+        addBtn.textContent = '+ Add exercise' + (category ? ' (adds to all 6 phases)' : '');
+        addBtn.addEventListener('click', ()=>{ addingGroupIdx = gIdx; renderPlan(); });
+        container.appendChild(addBtn);
+      }
+    }
+  });
+}
+
+function renderAll(){
+  renderLadder();
+  renderPhaseNav();
+  renderPlan();
+}
+renderAll();
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- Checklist data ---------------- */
+const defaultChecklists = {
+  weekday: [
+    {id:"wake", time:"7:00 – 7:20", label:"Wake up", sub:"Water, sunlight, no phone", reminderTime:"07:00"},
+    {id:"mobility", time:"7:20 – 8:00", label:"Stretching, mobility, pranayama", sub:"Back and sciatica care", reminderTime:"07:20"},
+    {id:"gym", time:"8:00 – 9:00", label:"Gym — strength, cardio, mobility", reminderTime:"08:00"},
+    {id:"breakfast", time:"9:00 – 9:30", label:"Breakfast", reminderTime:"09:00"},
+    {id:"college", time:"10:00 – 4:00", label:"College", sub:"Ask one question today", reminderTime:"10:00"},
+    {id:"instagram", time:"4:00 – 4:30", label:"Instagram", sub:"Mental reset", reminderTime:"16:00"},
+    {id:"english", time:"4:30 – 5:00", label:"Read English aloud", sub:"TED shadowing (YouTube)", reminderTime:"16:30"},
+    {id:"snacks", time:"5:00", label:"Snacks", reminderTime:"17:00"},
+    {id:"analytics", time:"6:30 – 8:00", label:"HR analytics", sub:"Alternate: Python / Power BI / dashboard project", reminderTime:"18:30"},
+    {id:"placement", time:"8:00 – 9:00", label:"HR placement block", sub:"Rotate: interview questions / GD / resume / case studies", reminderTime:"20:00"},
+    {id:"dinner", time:"9:00", label:"Dinner", reminderTime:"21:00"},
+    {id:"fun", time:"10:00 – 11:00", label:"Fun — anime or manga", sub:"One episode, no guilt", reminderTime:"22:00"},
+    {id:"reading", time:"11:00 – 12:00", label:"Reading block", sub:"Alternate: psychology / philosophy / any book", reminderTime:"23:00"},
+    {id:"sleep", time:"12:00", label:"Sleep", reminderTime:"00:00"},
+  ],
+  saturday: [
+    {id:"art", time:"Morning", label:"Digital art", sub:"Learn something creative", reminderTime:"09:00"},
+    {id:"analytics-proj", time:"Morning", label:"Analytics project", reminderTime:"09:30"},
+    {id:"gym", time:"Afternoon", label:"Gym", reminderTime:"15:00"},
+    {id:"yt", time:"Afternoon", label:"YouTube — interviews / confidence building", reminderTime:"15:30"},
+    {id:"news", time:"Evening", label:"Current affairs catch-up", sub:"Whole week, from Insta", reminderTime:"18:00"},
+    {id:"movie", time:"Night", label:"Movie with popcorn", sub:"Mandatory recharge", reminderTime:"20:00"},
+  ],
+  sunday: [
+    {id:"selfcare", time:"Morning", label:"Hair oil, scalp massage", reminderTime:"09:00"},
+    {id:"chores", time:"Morning", label:"Laundry, room cleaning", reminderTime:"09:30"},
+    {id:"art", time:"Morning", label:"Digital art", sub:"Learn something creative", reminderTime:"10:00"},
+    {id:"planning", time:"Morning", label:"Weekly planning", reminderTime:"10:30"},
+    {id:"analytics-proj", time:"Afternoon", label:"Analytics project", reminderTime:"15:00"},
+    {id:"yt", time:"Afternoon", label:"YouTube — interviews / confidence building", reminderTime:"15:30"},
+    {id:"movie", time:"Night", label:"Movie with popcorn", sub:"Mandatory recharge", reminderTime:"20:00"},
+    {id:"sleep-early", time:"Night", label:"Sleep early", reminderTime:"22:00"},
+  ],
+};
+// Every task gets a reminder flag (off by default) and falls back to a sensible
+// reminder time if one wasn't set, without hand-writing it 28 times.
+Object.values(defaultChecklists).forEach(list => list.forEach(t => {
+  if(!t.reminder) t.reminder = {on:false};
+  if(!t.reminderTime) t.reminderTime = "09:00";
+}));
+
+let checklists = loadCustom('custom:checklists', defaultChecklists);
+
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function defaultDayType(){
+  const dow = new Date().getDay(); // 0 sun .. 6 sat
+  if(dow===0) return 'sunday';
+  if(dow===6) return 'saturday';
+  return 'weekday';
+}
+function checklistKey(dayType){
+  return 'checklist:' + todayKey() + ':' + dayType;
+}
+
+let currentDayType = defaultDayType();
+let checkState = {};
+
+async function loadChecklistState(){
+  const key = checklistKey(currentDayType);
+  try{
+    const res = localStore.get(key);
+    checkState = res ? JSON.parse(res.value) : {};
+  }catch(e){
+    checkState = {};
+  }
+  renderChecklist();
+}
+
+async function saveChecklistState(){
+  const key = checklistKey(currentDayType);
+  try{
+    localStore.set(key, JSON.stringify(checkState));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+function saveChecklists(){
+  saveCustom('custom:checklists', checklists);
+}
+
+function resetChecklistsToDefault(){
+  if(!confirm('Reset this checklist back to default? Any tasks you added or edited will be lost.')) return;
+  checklists = JSON.parse(JSON.stringify(defaultChecklists));
+  saveChecklists();
+  renderChecklist();
+}
+
+function deleteTask(dayType, taskId){
+  if(!confirm('Remove this task?')) return;
+  checklists[dayType] = checklists[dayType].filter(t => t.id !== taskId);
+  saveChecklists();
+  renderChecklist();
+}
+
+function slugify(label){
+  const base = label.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') || 'task';
+  let slug = base, n = 1;
+  const existingIds = new Set(checklists[currentDayType].map(t=>t.id));
+  while(existingIds.has(slug)){ slug = base + '-' + (++n); }
+  return slug;
+}
+
+let editingTaskId = null;
+let addingTask = false;
+
+// Helper to auto-parse standard 24h HH:MM string out of casual text time input strings
+function parseHHMM(str, fallback) {
+  if (!str) return fallback;
+  const match = str.match(/(\d{1,2}):(\d{2})/);
+  if (match) {
+    let h = parseInt(match[1], 10);
+    const m = match[2];
+    if (str.toLowerCase().includes('pm') && h < 12) h += 12;
+    return String(h).padStart(2, '0') + ':' + m;
+  }
+  return fallback;
+}
+
+function taskEditFormHTML(task){
+  return `
+    <input class="edit-input" data-f="time" placeholder="Time (e.g. 7:00 or 16:30)" value="${escapeAttr(task.time||'')}">
+    <input class="edit-input" data-f="label" placeholder="Task name" value="${escapeAttr(task.label||'')}">
+    <input class="edit-input" data-f="sub" placeholder="Description (optional)" value="${escapeAttr(task.sub||'')}">
+    <div class="edit-actions">
+      <button class="icon-btn save-btn" title="Save">✓</button>
+      <button class="icon-btn cancel-btn" title="Cancel">✕</button>
+    </div>`;
+}
+
+function renderChecklist(){
+  document.querySelectorAll('.day-picker button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.day === currentDayType);
+  });
+  const d = new Date();
+  const isToday = currentDayType === defaultDayType();
+  document.getElementById('dateNote').textContent =
+    d.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'}) +
+    (isToday ? ' · saved for today only' : ' · previewing this list — XP/streak only count on the day it actually is');
+
+  const tasks = checklists[currentDayType];
+  const container = document.getElementById('checklistBlocks');
+  container.innerHTML = '';
+
+  if(editMode){
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'reset-default-btn';
+    resetBtn.textContent = '↺ Reset this checklist to default';
+    resetBtn.addEventListener('click', resetChecklistsToDefault);
+    container.appendChild(resetBtn);
+  }
+
+  let total = 0, done = 0;
+  let lastTime = null;
+  let blockDiv = null;
+
+  tasks.forEach(task=>{
+    total++;
+    const isDone = !!checkState[task.id];
+    if(isDone) done++;
+
+    if(task.time !== lastTime || !blockDiv){
+      blockDiv = document.createElement('div');
+      blockDiv.className = 'block';
+      const t = document.createElement('p');
+      t.className = 'block-time';
+      t.textContent = task.time;
+      blockDiv.appendChild(t);
+      container.appendChild(blockDiv);
+      lastTime = task.time;
+    }
+
+    if(editMode && editingTaskId === task.id){
+      const editRow = document.createElement('div');
+      editRow.className = 'task-edit-form';
+      editRow.innerHTML = taskEditFormHTML(task);
+      editRow.querySelector('.save-btn').addEventListener('click', ()=>{
+        const rawTime = editRow.querySelector('[data-f="time"]').value.trim();
+        task.time = rawTime || task.time;
+        task.label = editRow.querySelector('[data-f="label"]').value.trim() || task.label;
+        task.sub = editRow.querySelector('[data-f="sub"]').value.trim();
+        task.reminderTime = parseHHMM(rawTime, task.reminderTime || "09:00");
+        editingTaskId = null;
+        saveChecklists();
+        renderChecklist();
+      });
+      editRow.querySelector('.cancel-btn').addEventListener('click', ()=>{
+        editingTaskId = null;
+        renderChecklist();
+      });
+      blockDiv.appendChild(editRow);
+      return;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'task' + (isDone ? ' done' : '');
+    const remOn = task.reminder && task.reminder.on;
+    const remBadge = remOn ? `<span class="reminder-badge">🔔 ${formatTime12(task.reminderTime)}</span>` : '';
+    row.innerHTML = `<div class="box">${isDone ? '<i>✓</i>' : ''}</div><div class="txt">${task.label}${remBadge}${task.sub ? '<span class="sub">'+task.sub+'</span>' : ''}</div>`;
+
+    const bellBtn = document.createElement('button');
+    bellBtn.className = 'bell-toggle' + (remOn ? ' on' : '');
+    bellBtn.type = 'button';
+    bellBtn.title = remOn
+      ? `Reminder on at ${formatTime12(task.reminderTime)} — tap to turn off`
+      : `Tap to get a reminder at ${formatTime12(task.reminderTime)}`;
+    bellBtn.textContent = remOn ? '🔔' : '🔕';
+    bellBtn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      if(!task.reminder) task.reminder = {on:false};
+      task.reminder.on = !task.reminder.on;
+      saveChecklists();
+      if(task.reminder.on && 'Notification' in window && Notification.permission === 'default'){
+        Notification.requestPermission().then(updateNotifBanner);
+      }
+      renderChecklist();
+    });
+    row.appendChild(bellBtn);
+
+    if(editMode){
+      const actions = document.createElement('div');
+      actions.className = 'edit-actions';
+      actions.innerHTML = `<button class="icon-btn edit-btn" title="Edit">✏️</button><button class="icon-btn del-btn-row" title="Delete">🗑</button>`;
+      actions.querySelector('.edit-btn').addEventListener('click', (e)=>{ e.stopPropagation(); editingTaskId = task.id; renderChecklist(); });
+      actions.querySelector('.del-btn-row').addEventListener('click', (e)=>{ e.stopPropagation(); deleteTask(currentDayType, task.id); });
+      row.appendChild(actions);
+    }else{
+      row.addEventListener('click', ()=>{
+        checkState[task.id] = !checkState[task.id];
+        saveChecklistState();
+        if(currentDayType === defaultDayType()){
+          applyTaskXpChange(checkState[task.id]);
+        }
+        renderChecklist();
+      });
+    }
+    blockDiv.appendChild(row);
+  });
+
+  if(editMode){
+    if(addingTask){
+      const form = document.createElement('div');
+      form.className = 'task-edit-form';
+      form.innerHTML = taskEditFormHTML({time:'', label:'', sub:''});
+      form.querySelector('.save-btn').addEventListener('click', ()=>{
+        const label = form.querySelector('[data-f="label"]').value.trim();
+        if(!label) return;
+        const rawTime = form.querySelector('[data-f="time"]').value.trim();
+        const newTask = {
+          id: slugify(label),
+          time: rawTime || 'Anytime',
+          label,
+          sub: form.querySelector('[data-f="sub"]').value.trim(),
+          reminder: {on:false},
+          reminderTime: parseHHMM(rawTime, '09:00'),
+        };
+        checklists[currentDayType].push(newTask);
+        addingTask = false;
+        saveChecklists();
+        renderChecklist();
+      });
+      form.querySelector('.cancel-btn').addEventListener('click', ()=>{ addingTask = false; renderChecklist(); });
+      container.appendChild(form);
+    }else{
+      const addBtn = document.createElement('button');
+      addBtn.className = 'add-row-btn';
+      addBtn.textContent = '+ Add task';
+      addBtn.addEventListener('click', ()=>{ addingTask = true; renderChecklist(); });
+      container.appendChild(addBtn);
+    }
+  }
+
+  document.getElementById('progressFill').style.width = (total ? Math.round(done/total*100) : 0) + '%';
+}
+
+document.querySelectorAll('.day-picker button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    currentDayType = btn.dataset.day;
+    loadChecklistState();
+  });
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(currentDayType === defaultDayType()){
+    revertTodayXp();
+  }
+  checkState = {};
+  saveChecklistState();
+  renderChecklist();
+});
+
+function formatTime12(hhmm){
+  if(!hhmm) return '';
+  const [h,m] = hhmm.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  let h12 = h % 12; if(h12 === 0) h12 = 12;
+  return h12 + ':' + String(m).padStart(2,'0') + ' ' + period;
+}
+
+/* ---------------- Reminders / notifications ----------------
+   Real limitation, stated plainly: this fires from inside the page using
+   the Notification API — it works while the app/tab is open (including
+   running in the background for a while on most phones), but it cannot
+   wake up a fully closed browser. True closed-app push needs a backend
+   push server, which a plain static file can't provide. */
+function updateNotifBanner(){
+  const banner = document.getElementById('notifBanner');
+  const text = document.getElementById('notifBannerText');
+  const btn = document.getElementById('notifEnableBtn');
+  if(!('Notification' in window)){
+    text.textContent = '🔕 This browser doesn\'t support notifications.';
+    btn.style.display = 'none';
+    return;
+  }
+  if(Notification.permission === 'granted'){
+    text.textContent = '🔔 Reminders are on — tasks with a bell icon will notify you while the app is open.';
+    btn.style.display = 'none';
+  }else if(Notification.permission === 'denied'){
+    text.textContent = '🔕 Reminders are blocked in your browser settings — enable notifications for this site to use them.';
+    btn.style.display = 'none';
+  }else{
+    text.textContent = '🔔 Turn on reminders and tasks with a bell icon will notify you at their set time — while this app is open or running in the background.';
+    btn.style.display = '';
+  }
+}
+document.getElementById('notifEnableBtn').addEventListener('click', ()=>{
+  if(!('Notification' in window)) return;
+  Notification.requestPermission().then(updateNotifBanner);
+});
+updateNotifBanner();
+
+function remindersFiredKey(){ return 'remindersFired:' + todayKey(); }
+function getFiredReminders(){
+  try{
+    const res = localStore.get(remindersFiredKey());
+    return res ? new Set(JSON.parse(res.value)) : new Set();
+  }catch(e){ return new Set(); }
+}
+function markReminderFired(id){
+  const s = getFiredReminders();
+  s.add(id);
+  try{ localStore.set(remindersFiredKey(), JSON.stringify([...s])); }catch(e){}
+}
+function checkReminders(){
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  const now = new Date();
+  const hhmm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  const todaysTasks = checklists[defaultDayType()] || [];
+  const fired = getFiredReminders();
+  todaysTasks.forEach(task=>{
+    if(task.reminder && task.reminder.on && task.reminderTime === hhmm && !fired.has(task.id)){
+      const body = (task.sub ? task.sub + ' — ' : '') + formatTime12(task.reminderTime);
+      try{ new Notification(task.label, { body, icon: 'icon-192.png' }); }catch(e){}
+      markReminderFired(task.id);
+    }
+  });
+}
+setInterval(checkReminders, 20000);
+
+/* ---------------- Gamification: XP, levels, streaks ---------------- */
+loadChecklistState();
+
+const GAME_KEY = 'game:stats';
+const XP_PER_TASK = 10;
+const DAY_BONUS = 50;
+const LEVEL_XP = 150;
+const levelNames = ["Rookie","Grinder","Contender","Closer","Operator","Specialist","Veteran","Elite","Placement-ready","Legend"];
+
+let gameState = { xp:0, completedDates:[] };
+let toastTimer = null;
+
+async function loadGameState(){
+  try{
+    const res = localStore.get(GAME_KEY);
+    gameState = res ? JSON.parse(res.value) : { xp:0, completedDates:[] };
+  }catch(e){
+    gameState = { xp:0, completedDates:[] };
+  }
+  renderStats();
+}
+
+async function saveGameState(){
+  try{
+    localStore.set(GAME_KEY, JSON.stringify(gameState));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+function levelForXp(xp){ return Math.floor(xp / LEVEL_XP) + 1; }
+function levelTitle(level){ return levelNames[(level-1) % levelNames.length]; }
+
+function dayFullyDone(){
+  const tasks = checklists[currentDayType];
+  const total = tasks.length;
+  const done = tasks.filter(t => checkState[t.id]).length;
+  return total > 0 && done === total;
+}
+
+function computeStreak(){
+  const set = new Set(gameState.completedDates);
+  function fmt(dt){ return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0'); }
+  function runFrom(startDate){
+    let count = 0;
+    let cur = new Date(startDate);
+    while(set.has(fmt(cur))){ count++; cur.setDate(cur.getDate()-1); }
+    return count;
+  }
+  const today = new Date();
+  if(set.has(fmt(today))) return runFrom(today);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate()-1);
+  return runFrom(yesterday);
+}
+
+function burstConfetti(){
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#58CC02','#1CB0F6','#FFC800','#FF4B4B','#CE82FF','#FF9600'];
+  for(let i=0; i<36; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100 + '%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration = (2 + Math.random()*1.4) + 's';
+    piece.style.animationDelay = (Math.random()*0.25) + 's';
+    container.appendChild(piece);
+    setTimeout(()=> piece.remove(), 4000);
+  }
+}
+
+function bounceMascot(){
+  const m = document.getElementById('mascot');
+  m.classList.remove('jump');
+  void m.offsetWidth;
+  m.classList.add('jump');
+  setTimeout(()=> m.classList.remove('jump'), 650);
+}
+
+function showToast(msg){
+  const el = document.getElementById('gameToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if(!document.body.classList.contains('theme-calm')){
+    burstConfetti();
+    bounceMascot();
+  }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.classList.remove('show'); }, 3500);
+}
+
+function renderStats(){
+  const level = levelForXp(gameState.xp);
+  const xpIntoLevel = gameState.xp % LEVEL_XP;
+  const pct = Math.round((xpIntoLevel / LEVEL_XP) * 100);
+  document.getElementById('levelNum').textContent = level;
+  document.getElementById('levelNum2').textContent = level;
+  document.getElementById('levelName').textContent = levelTitle(level);
+  document.getElementById('xpNow').textContent = gameState.xp + ' XP';
+  document.getElementById('xpToGo').textContent = (LEVEL_XP - xpIntoLevel) + ' to next level';
+  document.getElementById('xpFill').style.width = pct + '%';
+  document.getElementById('streakNum').textContent = computeStreak();
+}
+
+function applyTaskXpChange(nowDone){
+  const levelBefore = levelForXp(gameState.xp);
+  gameState.xp = Math.max(0, gameState.xp + (nowDone ? XP_PER_TASK : -XP_PER_TASK));
+
+  const dateStr = todayKey();
+  const wasCompleted = gameState.completedDates.includes(dateStr);
+  const allDoneNow = dayFullyDone();
+  const messages = [];
+
+  if(allDoneNow && !wasCompleted){
+    gameState.xp += DAY_BONUS;
+    gameState.completedDates.push(dateStr);
+    messages.push('Day complete — +' + DAY_BONUS + ' XP bonus');
+  } else if(!allDoneNow && wasCompleted){
+    gameState.xp = Math.max(0, gameState.xp - DAY_BONUS);
+    gameState.completedDates = gameState.completedDates.filter(d => d !== dateStr);
+  }
+
+  const levelAfter = levelForXp(gameState.xp);
+  if(levelAfter > levelBefore){
+    messages.push('Level up — now level ' + levelAfter + ' (' + levelTitle(levelAfter) + ')');
+  }
+
+  saveGameState();
+  renderStats();
+  if(messages.length) showToast(messages.join(' · '));
+}
+
+function revertTodayXp(){
+  const doneCount = Object.values(checkState).filter(Boolean).length;
+  gameState.xp = Math.max(0, gameState.xp - doneCount * XP_PER_TASK);
+  const dateStr = todayKey();
+  if(gameState.completedDates.includes(dateStr)){
+    gameState.xp = Math.max(0, gameState.xp - DAY_BONUS);
+    gameState.completedDates = gameState.completedDates.filter(d => d !== dateStr);
+  }
+  saveGameState();
+  renderStats();
+}
+
+loadGameState();
+
+/* ---------------- Workout logger ---------------- */
+// Pulled live from the 24-week program (phases 1–5's individual exercises —
+// phase 6's combined "rebuild" rows are summaries, not single exercises to
+// log), so adding/renaming/deleting an exercise in the program instantly
+// updates this dropdown too.
+function getAllExerciseNames(){
+  const names = [];
+  const seen = new Set();
+  phases.slice(0,5).forEach(p=>{
+    p.rows.forEach(g=>{
+      g.items.forEach(item=>{
+        const n = item[0];
+        if(!seen.has(n)){ seen.add(n); names.push(n); }
+      });
+    });
+  });
+  return names;
+}
+
+const logExercise = document.getElementById('logExercise');
+function refreshExerciseDropdown(){
+  const prevValue = logExercise.value;
+  logExercise.innerHTML = '';
+  getAllExerciseNames().forEach(name=>{
+    const opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = name;
+    logExercise.appendChild(opt);
+  });
+  if(getAllExerciseNames().includes(prevValue)) logExercise.value = prevValue;
+}
+refreshExerciseDropdown();
+
+let logEntries = [];
+const LOG_KEY = 'workout-log:entries';
+
+async function loadLogEntries(){
+  try{
+    const res = localStore.get(LOG_KEY);
+    logEntries = res ? JSON.parse(res.value) : [];
+  }catch(e){
+    logEntries = [];
+  }
+  renderHistory();
+}
+
+async function saveLogEntries(){
+  try{
+    localStore.set(LOG_KEY, JSON.stringify(logEntries));
+  }catch(e){
+    console.error('Storage error', e);
+  }
+}
+
+function renderHistory(){
+  const wrap = document.getElementById('histWrap');
+  if(!logEntries.length){
+    wrap.innerHTML = `
+      <div class="empty-card">
+        <svg class="sad-mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="85" rx="19" ry="14" fill="#E23636"/>
+          <ellipse cx="50" cy="87" rx="11" ry="8" fill="#1C4E9C"/>
+          <ellipse cx="25" cy="84" rx="6" ry="8" fill="#E23636" transform="rotate(14 25 84)"/>
+          <ellipse cx="75" cy="84" rx="6" ry="8" fill="#E23636" transform="rotate(-14 75 84)"/>
+          <ellipse cx="41" cy="97" rx="7" ry="4.5" fill="#1C4E9C"/>
+          <ellipse cx="59" cy="97" rx="7" ry="4.5" fill="#1C4E9C"/>
+          <circle cx="50" cy="47" r="26" fill="#E23636" transform="rotate(-6 50 47)"/>
+          <path d="M31 36 Q37 32 43 37" stroke="#111" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M57 37 Q63 32 69 36" stroke="#111" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M39 64 Q50 55 61 64" stroke="#111" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M34 41 Q31 50 34 58 Q37 62 33 66 Q38 64 39 58 Q40 49 37 42 Z" fill="#5FC7FF"/>
+          <path d="M62 42 Q66 49 64 56" fill="none" stroke="#5FC7FF" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="20" cy="30" rx="3" ry="1.6" fill="#5FC7FF" opacity="0.7" transform="rotate(-20 20 30)"/>
+          <ellipse cx="79" cy="27" rx="2.4" ry="1.3" fill="#5FC7FF" opacity="0.6" transform="rotate(15 79 27)"/>
+        </svg>
+        <p class="big">Nooo, no sets logged yet!</p>
+        <p>My spidey-sense says you've got a set to log. Get to it! 🕸️</p>
+      </div>`;
+    return;
+  }
+  const rows = logEntries.slice().reverse().map(entry=>`
+    <tr>
+      <td>${entry.exercise}</td>
+      <td class="num">${entry.weight} kg</td>
+      <td class="num">${entry.reps}</td>
+      <td class="date">${entry.date}</td>
+      <td><button class="del-btn" data-id="${entry.id}" aria-label="Delete entry">✕</button></td>
+    </tr>`).join('');
+  wrap.innerHTML = `
+    <table class="hist">
+      <tr><th>Exercise</th><th>Weight</th><th>Reps achieved</th><th>Date</th><th></th></tr>
+      ${rows}
+    </table>`;
+  wrap.querySelectorAll('.del-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      logEntries = logEntries.filter(e=>e.id !== btn.dataset.id);
+      saveLogEntries();
+      renderHistory();
+    });
+  });
+}
+
+document.getElementById('saveEntry').addEventListener('click', ()=>{
+  const weight = document.getElementById('logWeight').value;
+  const reps = document.getElementById('logReps').value.trim();
+  if(!weight || !reps){
+    return;
+  }
+  const d = new Date();
+  logEntries.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    exercise: logExercise.value,
+    weight: weight,
+    reps: reps,
+    date: (d.getMonth()+1) + '/' + d.getDate() + '/' + d.getFullYear(),
+  });
+  saveLogEntries();
+  renderHistory();
+  document.getElementById('logWeight').value = '';
+  document.getElementById('logReps').value = '';
+});
+
+loadLogEntries();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+/* ---------------- Mascot comic bubble ---------------- */
+const mascotQuips = [
+  "Your friendly neighborhood gym buddy! Tap me 👋",
+  "With great reps comes great gains. 💪",
+  "My spidey-sense is tingling... it says do one more set.",
+  "Web-slinging's easy. Showing up every day? That's the real superpower.",
+  "Even heroes need rest days. Don't skip 'em, hero.",
+  "Look at you go — practically swinging through this checklist.",
+  "I've stuck to walls tougher than this streak. Keep climbing!",
+  "Villains fear many things. A missed workout isn't one of them for you.",
+  "Chest day, spider-sense says: pin those elbows!",
+  "24 weeks, one climb. No radioactive spider required.",
+  "Sciatica's the real villain here — let's train around it, not through it.",
+  "Consistency: it's stickier than my webs.",
+  "You vs. the couch. I believe in you.",
+  "Not all heroes wear capes. Some just show up to leg — er, core day.",
+];
+let quipIndex = 0;
+
+function showMascotQuip(text){
+  const bubble = document.getElementById('mascotBubble');
+  bubble.textContent = text;
+  bubble.classList.remove('pop');
+  void bubble.offsetWidth;
+  bubble.classList.add('pop');
+}
+
+document.getElementById('mascot').addEventListener('click', ()=>{
+  quipIndex = (quipIndex + Math.floor(Math.random()*3) + 1) % mascotQuips.length;
+  showMascotQuip(mascotQuips[quipIndex]);
+  bounceMascot();
+});
+
+
+</script>
+</body>
+</html>
